@@ -5,7 +5,9 @@ using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Powers;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Random;
 using MegaCrit.Sts2.Core.Runs;
@@ -38,10 +40,12 @@ public class ReinforcementPower : QueenMod2Power
     public override PowerStackType StackType => PowerStackType.Counter;
     public override Color AmountLabelColor => _normalAmountLabelColor;
 
-    public override async Task AfterSideTurnStart(CombatSide side, IReadOnlyList<Creature> participants, ICombatState combatState)
+    public override async Task AfterAutoPrePlayPhaseEnteredLate(PlayerChoiceContext choiceContext, Player player)
     {
-        if (side != Owner.Side)
+        if (player == null || player != this.Owner.Player)
+        {
             return;
+        }
         List<CardModel> cards = new List<CardModel>();
         foreach (CardModel model in CardPile.GetCards(Owner.Player, PileType.Draw))
         {
@@ -61,6 +65,6 @@ public class ReinforcementPower : QueenMod2Power
             next.EnergyCost.SetThisTurn(0);
             CardPileAddResult cardPileAddResult = await CardPileCmd.Add(next, PileType.Hand);
             cards.RemoveAt(nextRng);
-        } 
+        }     
     }
 }

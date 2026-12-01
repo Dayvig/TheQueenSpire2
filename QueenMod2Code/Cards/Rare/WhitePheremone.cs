@@ -10,25 +10,13 @@ using QueenMod2.QueenMod2Code.Powers;
 
 namespace QueenMod2.QueenMod2Code.Cards.Rare;
 
-public class WhitePheremone() : QueenMod2Card(0,
-    CardType.Skill, CardRarity.Rare,
-    TargetType.Self)
+public class WhitePheremone() : QueenMod2Card(2,
+    CardType.Power, CardRarity.Rare,
+    TargetType.AnyEnemy)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new CalculationBaseVar(0M),
-        new CalculationExtraVar(2M),
-        new CalculatedBlockVar(ValueProp.Move).WithMultiplier((card, _) =>
-        {
-            Decimal val = 0;
-            foreach (Creature c in card.CombatState.HittableEnemies.Concat(card.CombatState.PlayerCreatures))
-            {
-                if (c.HasPower(ModelDb.Power<Pheremone>().Id))
-                {
-                    val += c.GetPowerAmount<Pheremone>();
-                }
-            }
-            return val;
-        })
+        new ("Pheremones", 2M),
+        new ("PercentIncrease", 50M)
     ];
     
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
@@ -40,18 +28,19 @@ public class WhitePheremone() : QueenMod2Card(0,
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.CalculatedBlock.Calculate(play.Target), DynamicVars.CalculatedBlock.Props, play);
-        foreach (Creature c in this.CombatState.PlayerCreatures)
-        {
-            if (c.HasPower(ModelDb.Power<Pheremone>().Id))
-            {
-                await PowerCmd.Remove<Pheremone>(c);
-            }
-        }
+        await PowerCmd.Apply<ReinePower>(choiceContext, Owner.Creature,
+            DynamicVars["PercentIncrease"].IntValue,
+            Owner.Creature, (CardModel)this);
+        await PowerCmd.Apply<Pheremone>(choiceContext, play.Target,
+            DynamicVars["Pheremones"].IntValue,
+            Owner.Creature, (CardModel)this);
+        await PowerCmd.Apply<Pheremone>(choiceContext, Owner.Creature,
+            DynamicVars["Pheremones"].IntValue,
+            Owner.Creature, (CardModel)this);
     }
     
     protected override void OnUpgrade()
     {
-        this.AddKeyword(CardKeyword.Retain);
+        this.EnergyCost.UpgradeBy(-1);
     }
 }

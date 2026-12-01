@@ -67,5 +67,8 @@
   "QUEENMOD2-CHAMBERS_POWER.smartDescription": "Your [gold]Drones Retain[/gold]. At the end of the turn, reduce the cost of each [gold]Drone[/gold] in hand by 1 until played.",
   "QUEENMOD2-I_AM_SWARM_POWER.title": "Queen's Command",
   "QUEENMOD2-I_AM_SWARM_POWER.description": "At the start of your turn, add 1 of 3 Command cards to your hand.",
-  "QUEENMOD2-I_AM_SWARM_POWER.smartDescription": "At the start of your turn, add 1 of 3 [gold]Command[/gold] cards to your hand."
+  "QUEENMOD2-I_AM_SWARM_POWER.smartDescription": "At the start of your turn, add 1 of 3 [gold]Command[/gold] cards to your hand.",
+  "QUEENMOD2-REINE_POWER.title": "Eau De Reine",
+  "QUEENMOD2-REINE_POWER.description": "Pheremones increase Swarm Block and damage by an additional %",
+  "QUEENMOD2-REINE_POWER.smartDescription": "[gold]Pheremones[/gold] increase [gold]Swarm[/gold] Block and damage by an additional [blue]{Amount}%[/blue]"
 }

@@ -33,6 +33,7 @@ public class HornetSwarm() : QueenMod2Card(2,
 
     public override IEnumerable<CardKeyword> CanonicalKeywords =>
     [
+        CardKeyword.Exhaust
     ];
     
     protected override async Task OnPlay(
@@ -63,5 +64,6 @@ public class HornetSwarm() : QueenMod2Card(2,
     
     protected override void OnUpgrade()
     {
+        this.RemoveKeyword(CardKeyword.Exhaust);
     }
 }

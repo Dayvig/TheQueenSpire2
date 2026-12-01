@@ -56,7 +56,8 @@ public class Swarm : QueenMod2Power, IHasSecondAmount
         Decimal modifiedAmount = this.Amount;
         if (owner.HasPower(ModelDb.Power<Pheremone>().Id))
         {
-            modifiedAmount *= owner.HasPower<Pheremone>() ? 1.5M :  1M;
+            Pheremone pher = owner.GetPower<Pheremone>();
+            modifiedAmount *= pher.getFinalMultiplier();
         }
         DynamicVars["TrueAmount"].BaseValue = modifiedAmount;
         InvokeDisplayAmountChanged();
@@ -106,7 +107,8 @@ public class Swarm : QueenMod2Power, IHasSecondAmount
         Decimal modifiedAmount = this.Amount;
         if (Owner.HasPower(ModelDb.Power<Pheremone>().Id))
         {
-            modifiedAmount *= Owner.HasPower<Pheremone>() ? 1.5M :  1M;
+            Pheremone pher = Owner.GetPower<Pheremone>();
+            modifiedAmount *= pher?.getFinalMultiplier() ?? 1M;
         }
         DynamicVars["TrueAmount"].BaseValue = modifiedAmount;
         Decimal num2 = Hook.ModifyDamage(this.Owner.CombatState.RunState, this.Owner.CombatState, this.Owner, (Creature) Applier, (Decimal) (modifiedAmount), ValueProp.Unblockable | ValueProp.Unpowered, (CardModel) null, (CardPlay) null, ModifyDamageHookType.All, CardPreviewMode.None, out IEnumerable<AbstractModel> _);
@@ -167,13 +169,15 @@ public class Swarm : QueenMod2Power, IHasSecondAmount
         Decimal modifiedAmount = this.Amount;
         if (Owner.HasPower(ModelDb.Power<Pheremone>().Id))
         {
+            Pheremone pher = Owner.GetPower<Pheremone>();
             hasPheromone = true;
-            modifiedAmount *= Owner.HasPower<Pheremone>() ? 1.5M :  1M;
+            modifiedAmount *= pher.getFinalMultiplier();
         }
         DynamicVars["TrueAmount"].BaseValue = modifiedAmount;
         if (hasPheromone)
         {
-            return ((int)(Amount * 1.5M)).ToString();
+            Pheremone pher = Owner.GetPower<Pheremone>();
+            return (DynamicVars["TrueAmount"].IntValue).ToString();
         }
         return null;
     }

@@ -41,11 +41,24 @@ public class Pheremone : QueenMod2Power
     }
     
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new("Decrement", 1)
+        new("Decrement", 1),
+        new("Multiplier", 1.5M)
     ];
     
     public override async Task AfterApplied(Creature? applier, CardModel? cardSource){
         await SwarmController.Instance.DistributeSwarm(new ThrowingPlayerChoiceContext(), Owner.CombatState, applier, null);
+    }
+
+    public Decimal getFinalMultiplier()
+    {
+        Decimal value = DynamicVars["Multiplier"].BaseValue;
+        if (Applier != null && Applier.HasPower<ReinePower>())
+        {
+            value += (Decimal)(Applier.GetPowerAmount<ReinePower>() * 0.01M);
+        }
+        MainFile.Logger.Info("Final Mult:"+value);
+
+        return value;
     }
     
     public override PowerType Type => conditionalTypeSet ? conditionalType : PowerType.Debuff;

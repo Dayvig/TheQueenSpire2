@@ -1,5 +1,6 @@
 using Godot;
 using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -7,11 +8,13 @@ using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Nodes;
 using MegaCrit.Sts2.Core.Nodes.Cards;
 using MegaCrit.Sts2.Core.Nodes.Combat;
 using MegaCrit.Sts2.Core.Nodes.CommonUi;
 using MegaCrit.Sts2.Core.Nodes.GodotExtensions;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
+using MegaCrit.Sts2.Core.Nodes.Vfx;
 using MegaCrit.Sts2.Core.ValueProps;
 using QueenMod2.QueenMod2Code.Cards.Generated;
 using QueenMod2.QueenMod2Code.Cards.Uncommon;
@@ -49,7 +52,7 @@ public class RoyalBanquet() : QueenMod2Card(2,
         }
     }
     
-    public override Task AfterAutoPrePlayPhaseEnteredLate(
+    public override Task AfterAutoPrePlayPhaseEntered(
         PlayerChoiceContext choiceContext,
         Player player)
     {
@@ -83,8 +86,15 @@ public class RoyalBanquet() : QueenMod2Card(2,
             default:
                 return;
         }
-        CardCmd.PreviewCardPileAdd(await CardPileCmd.AddGeneratedCardToCombat(hiveModel, PileType.Hand, Owner));
-        CardCmd.Preview(this, 1f, CardPreviewStyle.EventLayout);
+        if (LocalContext.IsMine(this))
+        {
+            //Control previewContainer = QueenUI.Instance.HiveBoundPreviewContainer;
+            Control previewContainer = NRun.Instance.GlobalUi.GridCardPreviewContainer;
+            NCard cardNode = NCard.Create(this);
+            if (previewContainer != null)
+                previewContainer.AddChildSafely((Node) NCardUpgradeVfx.Create(this));
+        }
+        CardCmd.PreviewCardPileAdd(await CardPileCmd.AddGeneratedCardToCombat(hiveModel, PileType.Draw, Owner));
     }
 
         
