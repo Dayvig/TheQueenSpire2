@@ -23,6 +23,10 @@ public class Infest() : QueenMod2Card(0,
         HoverTipFactory.FromPower(ModelDb.Power<Swarm>())
     ];  
     
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [
+        CardKeyword.Exhaust
+    ];
+    
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay play)
