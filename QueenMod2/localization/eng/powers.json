@@ -9,8 +9,8 @@
   "QUEENMOD2-WAX_JAVELIN_POWER.description": "When you Exhaust a Honeycomb, add a Javelin to your hand which deals damage.",
   "QUEENMOD2-WAX_JAVELIN_POWER.smartDescription": "When you [gold]Exhaust[/gold] a [gold]Honeycomb[/gold], add a [gold]Wax Javelin[/gold] to your hand which deals [blue]{Amount}[/blue] damage.",
   "QUEENMOD2-PHEREMONE.title": "Pheromones",
-  "QUEENMOD2-PHEREMONE.description": "Swarm will stay on to targets with pheromones. Increases Swarm Block and Damage by 50%. Reduced by 1 at the end of the turn.",
-  "QUEENMOD2-PHEREMONE.smartDescription": "[gold]Swarm[/gold] will stay on to targets with [gold]Pheromones[/gold]. Increases [gold]Swarm[/gold] Block and Damage by 50%. Reduced by 1 at the end of the turn.",
+  "QUEENMOD2-PHEREMONE.description": "Swarm will stay on to targets with pheromones. Increases Swarm damage by 50%.",
+  "QUEENMOD2-PHEREMONE.smartDescription": "[gold]Swarm[/gold] will stay on to targets with [gold]Pheromones[/gold]. Increases [gold]Swarm[/gold] Damage by 50%.",
   "QUEENMOD2-FORCED_MARCH_POWER.title": "Forced March",
   "QUEENMOD2-FORCED_MARCH_POWER.description": "At the start of your turn, shuffle your Discard Pile into your Draw Pile and draw a card.",
   "QUEENMOD2-FORCED_MARCH_POWER.smartDescription": "At the start of your turn, shuffle your Discard Pile into your Draw Pile and draw {Amount} card{Amount:plural:|s}.",
@@ -69,6 +69,6 @@
   "QUEENMOD2-I_AM_SWARM_POWER.description": "At the start of your turn, add 1 of 3 Command cards to your hand.",
   "QUEENMOD2-I_AM_SWARM_POWER.smartDescription": "At the start of your turn, add 1 of 3 [gold]Command[/gold] cards to your hand.",
   "QUEENMOD2-REINE_POWER.title": "Eau De Reine",
-  "QUEENMOD2-REINE_POWER.description": "Pheremones increase Swarm Block and damage by an additional %",
-  "QUEENMOD2-REINE_POWER.smartDescription": "[gold]Pheremones[/gold] increase [gold]Swarm[/gold] Block and damage by an additional [blue]{Amount}%[/blue]"
+  "QUEENMOD2-REINE_POWER.description": "Pheromones increase Swarm damage by an additional %",
+  "QUEENMOD2-REINE_POWER.smartDescription": "[gold]Pheromones[/gold] increase [gold]Swarm[/gold] damage by an additional [blue]{Amount}%[/blue]"
 }
