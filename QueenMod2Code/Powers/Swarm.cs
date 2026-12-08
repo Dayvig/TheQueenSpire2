@@ -155,7 +155,7 @@ public class Swarm : QueenMod2Power, IHasSecondAmount
         else
         {
             Decimal num = await CreatureCmd.GainBlock(Owner,
-                (Decimal)getTotalAmount(Owner), ValueProp.Unpowered, (CardPlay)null);
+                Amount, ValueProp.Unpowered, (CardPlay)null);
             if (Owner.IsAlive && decrement)
                 await PowerCmd.Decrement(this);
             else
@@ -167,7 +167,7 @@ public class Swarm : QueenMod2Power, IHasSecondAmount
     {
         bool hasPheromone = false;
         Decimal modifiedAmount = this.Amount;
-        if (Owner.HasPower(ModelDb.Power<Pheremone>().Id))
+        if (Owner.HasPower(ModelDb.Power<Pheremone>().Id) && this.Type.Equals(PowerType.Debuff))
         {
             Pheremone pher = Owner.GetPower<Pheremone>();
             hasPheromone = true;
@@ -176,7 +176,6 @@ public class Swarm : QueenMod2Power, IHasSecondAmount
         DynamicVars["TrueAmount"].BaseValue = modifiedAmount;
         if (hasPheromone)
         {
-            Pheremone pher = Owner.GetPower<Pheremone>();
             return (DynamicVars["TrueAmount"].IntValue).ToString();
         }
         return null;

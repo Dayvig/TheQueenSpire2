@@ -40,6 +40,6 @@ public class Botanify() : QueenMod2Card(1,
     protected override void OnUpgrade()
     {
         DynamicVars.Weak.UpgradeValueBy(1M);
-        DynamicVars["Pollinated"].UpgradeValueBy(1M);
+        //DynamicVars["Pollinated"].UpgradeValueBy(1M);
     }
 }

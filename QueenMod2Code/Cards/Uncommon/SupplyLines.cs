@@ -23,7 +23,7 @@ public class SupplyLines() : QueenMod2Card(1,
     TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new PowerVar<Swarm>(3M),
+        new PowerVar<Swarm>(2M),
         new CardsVar(1)
     ];
     

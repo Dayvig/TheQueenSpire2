@@ -18,7 +18,7 @@ public class RaiseArmy() : QueenMod2Card(1,
     TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new PowerVar<Swarm>(10M)
+        new PowerVar<Swarm>(8M)
     ];
     
     public override IEnumerable<CardKeyword> CanonicalKeywords => [
@@ -41,7 +41,6 @@ public class RaiseArmy() : QueenMod2Card(1,
             play.Card.Owner), 1f);
         CardCmd.PreviewCardPileAdd(await CardPileCmd.AddGeneratedCardToCombat((CardModel)CombatState.CreateCard<Bumblebee>(Owner),
             PileType.Draw, play.Card.Owner), 1f);
-
     }
     
     protected override void OnUpgrade()

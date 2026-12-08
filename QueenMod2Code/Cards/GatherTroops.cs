@@ -17,7 +17,7 @@ public class GatherTroops() : QueenMod2Card(1,
     TargetType.Self), ITranscendenceCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new PowerVar<Swarm>(5M)
+        new PowerVar<Swarm>(4M)
     ];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>

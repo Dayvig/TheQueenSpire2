@@ -22,7 +22,7 @@ public class IAmSwarm() : QueenMod2Card(3,
     TargetType.Self), ITomeCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new ("Swarm", 2M)
+        new ("Swarm", 1M)
     ];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
@@ -97,6 +97,6 @@ public class IAmSwarm() : QueenMod2Card(3,
 
     protected override void OnUpgrade()
     {
-        DynamicVars["Swarm"].UpgradeValueBy(1M);
+        EnergyCost.UpgradeBy(-1);
     }
 }

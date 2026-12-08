@@ -7,8 +7,9 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models.CardPools;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.ValueProps;
+using QueenMod2.QueenMod2Code.Cards;
 
-namespace QueenMod2.QueenMod2Code.Cards.Uncommon;
+namespace QueenMod2.QueenMod2Code.DepreciatedCards;
 
 [Pool(typeof(DeprecatedCardPool))]
 public class Sting() : QueenMod2Card(0,

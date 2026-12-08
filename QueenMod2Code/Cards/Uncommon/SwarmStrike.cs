@@ -27,7 +27,7 @@ public class SwarmStrike() : QueenMod2Card(1,
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
     [
         HoverTipFactory.FromPower(ModelDb.Power<Swarm>())
-    ];  
+    ];
     
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,

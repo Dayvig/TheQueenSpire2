@@ -47,6 +47,10 @@ public class Officers() : QueenMod2Card(0,
 
         for (int i = 0; i < DynamicVars["Pulls"].BaseValue; i++)
         {
+            if (Hive.Count <= 0)
+            {
+                return;
+            }
             CardModel randomHive = Hive[RunState.Rng.Shuffle.NextInt(0, Hive.Count)];
             CardPileAddResult cardPileAddResult = await CardPileCmd.Add(randomHive, PileType.Hand);
             Hive.Remove(randomHive);
