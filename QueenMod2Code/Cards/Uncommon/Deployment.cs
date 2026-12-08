@@ -27,7 +27,6 @@ public class Deployment() : QueenMod2Card(0,
     ];
     
     public override IEnumerable<CardKeyword> CanonicalKeywords => [
-        QueenMod2Keywords.Hive
     ];
     
     public override CardMultiplayerConstraint MultiplayerConstraint
@@ -55,6 +54,8 @@ public class Deployment() : QueenMod2Card(0,
             await CardPileCmd.AddGeneratedCardToCombat(model.CreateCloneForPlayer(play.Target.Player), PileType.Hand, play.Target.Player);
             await CardPileCmd.RemoveFromCombat(model);
         }
+
+        await CardPileCmd.Draw(choiceContext, Owner);
     }
     
     protected override void OnUpgrade()
